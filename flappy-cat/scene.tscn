@@ -1,3 +1,20 @@
-[gd_scene format=3 uid="uid://i1f1yop4iwwx"]
+[gd_scene load_steps=4 format=3 uid="uid://i1f1yop4iwwx"]
+
+[ext_resource type="Texture2D" uid="uid://dhvk6s5l2im7w" path="res://assets/square.png" id="1_3253y"]
+[ext_resource type="PackedScene" uid="uid://bk2ucppfo5sk0" path="res://pillar.tscn" id="2_u3cyc"]
+[ext_resource type="PackedScene" uid="uid://cwdsyvjdteprw" path="res://player.tscn" id="3_3253y"]
 
 [node name="Scene" type="Node2D"]
+
+[node name="bg" type="Sprite2D" parent="."]
+modulate = Color(100, 100, 100, 1)
+self_modulate = Color(0.0235294, 1, 1, 1)
+position = Vector2(576, 324)
+scale = Vector2(288, 162)
+texture = ExtResource("1_3253y")
+
+[node name="pillar" parent="." instance=ExtResource("2_u3cyc")]
+position = Vector2(1160, 156)
+
+[node name="player" parent="." instance=ExtResource("3_3253y")]
+position = Vector2(128, 200)
