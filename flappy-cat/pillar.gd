@@ -4,6 +4,7 @@ const pillar = preload("res://pillar.tscn")
 var clonebool = false
 var time = 100
 var pos = position.y
+var scorehelp = 0
 
 
 func _physics_process(_delta: float) -> void:
@@ -24,6 +25,9 @@ func _physics_process(_delta: float) -> void:
 				time = 0
 	else:
 		time = 100
+	if position.x < -45.0 and scorehelp == 0:
+		$"../player".score += 1
+		scorehelp = 1
 
 
 func clone():

@@ -1,14 +1,22 @@
-[gd_scene load_steps=4 format=3 uid="uid://i1f1yop4iwwx"]
+[gd_scene load_steps=11 format=3 uid="uid://i1f1yop4iwwx"]
 
 [ext_resource type="Texture2D" uid="uid://dhvk6s5l2im7w" path="res://assets/square.png" id="1_3253y"]
 [ext_resource type="PackedScene" uid="uid://bk2ucppfo5sk0" path="res://pillar.tscn" id="2_u3cyc"]
 [ext_resource type="PackedScene" uid="uid://cwdsyvjdteprw" path="res://player.tscn" id="3_3253y"]
+[ext_resource type="Shader" uid="uid://dml06mhw1ues" path="res://assets/scroll.gdshader" id="4_m7jmp"]
+[ext_resource type="Texture2D" uid="uid://cjsomrp5icay8" path="res://assets/snow.png" id="5_y2354"]
+[ext_resource type="Texture2D" uid="uid://bglay3hl3xir6" path="res://assets/play.png" id="6_xlvrw"]
+[ext_resource type="Script" uid="uid://byyrc5ppmy2d1" path="res://play.gd" id="7_73fnb"]
+[ext_resource type="AudioStream" uid="uid://cvd5yn6m00a6a" path="res://assets/christmasmusic.mp3" id="8_5juve"]
+[ext_resource type="FontFile" uid="uid://cwafkfnki4fbf" path="res://assets/font.ttf" id="9_73fnb"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_ni31j"]
+shader = ExtResource("4_m7jmp")
 
 [node name="Scene" type="Node2D"]
 
 [node name="bg" type="Sprite2D" parent="."]
-modulate = Color(100, 100, 100, 1)
-self_modulate = Color(0.0235294, 1, 1, 1)
+modulate = Color(0, 0, 53.279, 0.175)
 position = Vector2(576, 324)
 scale = Vector2(288, 162)
 texture = ExtResource("1_3253y")
@@ -18,3 +26,39 @@ position = Vector2(1160, 156)
 
 [node name="player" parent="." instance=ExtResource("3_3253y")]
 position = Vector2(128, 200)
+
+[node name="TextureRect" type="TextureRect" parent="."]
+z_index = 100
+texture_repeat = 2
+material = SubResource("ShaderMaterial_ni31j")
+offset_right = 822.0
+offset_bottom = 587.0
+texture = ExtResource("5_y2354")
+
+[node name="Play" type="Button" parent="."]
+offset_left = 492.0
+offset_top = 280.0
+offset_right = 660.0
+offset_bottom = 368.0
+focus_mode = 0
+icon = ExtResource("6_xlvrw")
+flat = true
+script = ExtResource("7_73fnb")
+
+[node name="Highscore" type="RichTextLabel" parent="Play"]
+offset_top = 96.0
+offset_right = 168.0
+offset_bottom = 184.0
+theme_override_fonts/normal_font = ExtResource("9_73fnb")
+theme_override_font_sizes/normal_font_size = 32
+text = "Score: 0
+Highscore: 0"
+horizontal_alignment = 1
+
+[node name="music" type="AudioStreamPlayer" parent="."]
+stream = ExtResource("8_5juve")
+volume_db = -3.747
+autoplay = true
+parameters/looping = true
+
+[connection signal="pressed" from="Play" to="Play" method="_on_pressed"]

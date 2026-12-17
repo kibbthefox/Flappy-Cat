@@ -1,6 +1,7 @@
-[gd_scene load_steps=27 format=3 uid="uid://cwdsyvjdteprw"]
+[gd_scene load_steps=28 format=3 uid="uid://cwdsyvjdteprw"]
 
 [ext_resource type="Texture2D" uid="uid://0i1gyx2lye3y" path="res://assets/cat.png" id="1_onrkg"]
+[ext_resource type="Texture2D" uid="uid://ctoibec0pw2ff" path="res://assets/cathat.png" id="2_dx0e4"]
 [ext_resource type="Script" uid="uid://cy1gmktqhvdih" path="res://player.gd" id="2_i3pqv"]
 [ext_resource type="Script" uid="uid://wmd3mwouu077" path="res://hitbox.gd" id="3_i3pqv"]
 [ext_resource type="Texture2D" uid="uid://bsyhaxp1j2x0i" path="res://assets/explode/1.png" id="4_pbfsw"]
@@ -27,6 +28,9 @@
 [sub_resource type="SpriteFrames" id="SpriteFrames_nxogm"]
 animations = [{
 "frames": [{
+"duration": 1.0,
+"texture": ExtResource("2_dx0e4")
+}, {
 "duration": 1.0,
 "texture": ExtResource("1_onrkg")
 }],
@@ -101,6 +105,7 @@ animations = [{
 script = ExtResource("2_i3pqv")
 
 [node name="player" type="AnimatedSprite2D" parent="."]
+visible = false
 scale = Vector2(0.25, 0.25)
 sprite_frames = SubResource("SpriteFrames_nxogm")
 
@@ -117,11 +122,12 @@ script = ExtResource("21_7ahtn")
 
 [node name="audio" type="AudioStreamPlayer" parent="."]
 stream = ExtResource("22_7lmhl")
+volume_db = -3.0
 
 [node name="meow" type="AudioStreamPlayer" parent="."]
 stream = ExtResource("23_7lmhl")
+volume_db = -3.0
 
 [connection signal="body_entered" from="hitbox" to="hitbox" method="_on_body_entered"]
 [connection signal="animation_finished" from="explode" to="explode" method="_on_animation_finished"]
 [connection signal="finished" from="audio" to="explode" method="_on_audio_finished"]
-[connection signal="finished" from="meow" to="explode" method="_on_audio_finished"]

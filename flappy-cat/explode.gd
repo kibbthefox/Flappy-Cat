@@ -2,11 +2,12 @@ extends AnimatedSprite2D
 
 
 func explode():
-	self.visible = true
+	visible = true
 	play("default")
 	$"../audio".play()
 	
 
 func _on_animation_finished() -> void:
-	self.visible = false
-	#menu()
+	visible = false
+	get_tree().call_group("clone", "queue_free")
+	$"../../Play".visible = true
