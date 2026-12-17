@@ -5,7 +5,7 @@ This project is a christmas themed flappy bird clone made for the [Hackclub](htt
 
 To play, click or hit space to jump and avoid the candy cane pillars.
 
-I used Godot (GDScript) for scripting and Pixlr/Piskel for making assets. I had a bit of trouble figuring out signals with clones but I was able to figure it out :D
+I used Godot (GDScript) for scripting, Pixlr/Piskel for making assets, and Ableton for making the music. I had a bit of trouble figuring out signals with clones but I was able to figure it out :D
 
 ## Link
 [Itch.io](https://corgtheporg.itch.io/flappy-cat)

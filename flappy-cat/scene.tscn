@@ -46,6 +46,7 @@ flat = true
 script = ExtResource("7_73fnb")
 
 [node name="Highscore" type="RichTextLabel" parent="Play"]
+layout_mode = 0
 offset_top = 96.0
 offset_right = 168.0
 offset_bottom = 184.0
